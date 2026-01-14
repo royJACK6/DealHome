@@ -1,0 +1,56 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DealHome.BLL", "DealHome.BLL\DealHome.BLL.csproj", "{68A59D65-51E5-4823-9CF9-E8455D2475B0}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2E798597-2AA8-4135-9A35-82AD759A42B0} = {2E798597-2AA8-4135-9A35-82AD759A42B0}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DealHome.DAL", "DealHome.DAL\DealHome.DAL.csproj", "{2E798597-2AA8-4135-9A35-82AD759A42B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DealHome.PL.API", "DealHome.PL.API\DealHome.PL.API.csproj", "{EABADAB8-0E2C-4F05-981C-6C181813E33F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TimeStockFunction", "TimeStockFunction\TimeStockFunction.csproj", "{4C976701-2D75-41E1-893D-16C4A03D6726}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DealHome.PL.MVC", "DealHome.PL.MVC\DealHome.PL.MVC.csproj", "{96E8A568-B102-40E3-86D8-24DDFB43242A}"
+	ProjectSection(ProjectDependencies) = postProject
+		{68A59D65-51E5-4823-9CF9-E8455D2475B0} = {68A59D65-51E5-4823-9CF9-E8455D2475B0}
+		{EABADAB8-0E2C-4F05-981C-6C181813E33F} = {EABADAB8-0E2C-4F05-981C-6C181813E33F}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{68A59D65-51E5-4823-9CF9-E8455D2475B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{68A59D65-51E5-4823-9CF9-E8455D2475B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{68A59D65-51E5-4823-9CF9-E8455D2475B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{68A59D65-51E5-4823-9CF9-E8455D2475B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E798597-2AA8-4135-9A35-82AD759A42B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E798597-2AA8-4135-9A35-82AD759A42B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E798597-2AA8-4135-9A35-82AD759A42B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E798597-2AA8-4135-9A35-82AD759A42B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EABADAB8-0E2C-4F05-981C-6C181813E33F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EABADAB8-0E2C-4F05-981C-6C181813E33F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EABADAB8-0E2C-4F05-981C-6C181813E33F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EABADAB8-0E2C-4F05-981C-6C181813E33F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C976701-2D75-41E1-893D-16C4A03D6726}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C976701-2D75-41E1-893D-16C4A03D6726}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C976701-2D75-41E1-893D-16C4A03D6726}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C976701-2D75-41E1-893D-16C4A03D6726}.Release|Any CPU.Build.0 = Release|Any CPU
+		{96E8A568-B102-40E3-86D8-24DDFB43242A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{96E8A568-B102-40E3-86D8-24DDFB43242A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{96E8A568-B102-40E3-86D8-24DDFB43242A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{96E8A568-B102-40E3-86D8-24DDFB43242A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3A34994B-9553-42F2-A8AF-6E2DAAF3D1AC}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,56 @@
+﻿@model DealHome.BLL.Models.UserModel
+
+@{
+    ViewData["Title"] = "Aggiungi Fondi";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title mb-0">Aggiungi Fondi</h3>
+                </div>
+                <div class="card-body">
+                    <input type="hidden" id="successMessage" value="@ViewBag.SuccessMessage" />
+                    <input type="hidden" id="errorMessage" value="@ViewBag.ErrorMessage" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Saldo Attuale:</label>
+                        <div class="h4 text-primary">€@Model.Bill.ToString("0.00")</div>
+                    </div>
+
+                    <form method="post" asp-action="AddFunds">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label for="amount" class="form-label">Importo da aggiungere (€)</label>
+                            <input type="number"
+                                   id="amount"
+                                   name="amount"
+                                   class="form-control"
+                                   min="0.01"
+                                   max="10000"
+                                   step="0.01"
+                                   required
+                                   placeholder="Inserisci l'importo (minimo 5€)">
+                            <div class="form-text">Inserisci l'importo che desideri aggiungere al tuo conto.</div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-plus-circle"></i> Aggiungi Fondi
+                            </button>
+                            <a href="/" class="btn btn-outline-secondary">Annulla</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/addfunds.js"></script>
+}

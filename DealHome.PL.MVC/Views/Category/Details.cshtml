@@ -1,0 +1,22 @@
+@model DealHome.BLL.Models.CategoryModel
+
+@{
+    ViewData["Title"] = "Dettagli Categoria";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">Nome</dt>
+    <dd class="col-sm-10">@Model.Name</dd>
+
+    <dt class="col-sm-2">Tipo</dt>
+    <dd class="col-sm-10">@Model.Type</dd>
+</dl>
+
+<p>
+    <a href="~/categories" class="btn btn-secondary">Indietro</a>
+    <a href="~/categories/@Model.Id/edit" class="btn btn-primary">Modifica</a>
+</p>
+
+

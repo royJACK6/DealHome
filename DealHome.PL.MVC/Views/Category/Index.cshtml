@@ -1,0 +1,47 @@
+@model IEnumerable<DealHome.BLL.Models.CategoryModel>
+
+@{
+    ViewData["Title"] = "Categorie";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    @if (User?.IsInRole("Admin") == true)
+    {
+        <a href="categories/create" class="btn btn-primary">Nuova Categoria</a>
+    }
+    else
+    {
+        <span class="text-muted">Solo l'amministratore può creare categorie.</span>
+    }
+ </p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Type</td>
+                <td>
+                    <a href="~/categories/@item.Id">Dettagli</a>
+                    @if (User?.IsInRole("Admin") == true)
+                    {
+                        @: | <a href="categories/@item.Id/edit">Modifica</a>
+                        @: | <a href="categories/@item.Id/delete">Elimina</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

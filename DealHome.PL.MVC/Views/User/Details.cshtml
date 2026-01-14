@@ -1,0 +1,38 @@
+﻿@using System.Security.Claims
+@model DealHome.BLL.Models.UserModel
+
+@{
+    ViewData["Title"] = "Dettagli Utente";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">ID</dt>
+    <dd class="col-sm-10">@Model.Id</dd>
+
+    <dt class="col-sm-2">Username</dt>
+    <dd class="col-sm-10">@Model.Username</dd>
+
+    <dt class="col-sm-2">Email</dt>
+    <dd class="col-sm-10">@Model.Email</dd>
+
+    <dt class="col-sm-2">Saldo</dt>
+    <dd class="col-sm-10">€@Model.Bill.ToString("F2")</dd>
+
+    @if (!string.IsNullOrEmpty(Model.Name))
+    {
+        <dt class="col-sm-2">Nome</dt>
+        <dd class="col-sm-10">@Model.Name</dd>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.Surname))
+    {
+        <dt class="col-sm-2">Cognome</dt>
+        <dd class="col-sm-10">@Model.Surname</dd>
+    }
+</dl>
+
+<p>
+    <a href="~/" class="btn btn-secondary">Indietro</a>
+</p>

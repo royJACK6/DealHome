@@ -1,0 +1,25 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="text-danger">Errore.</h1>
+<h2 class="text-danger">Si è verificato un errore durante l’elaborazione della richiesta.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>ID richiesta:</strong>
+        <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>Modalità di sviluppo</h3>
+<p> Passare all’ambiente <strong>Sviluppo</strong> mostra informazioni dettagliate sull’errore che si è verificato. </p>
+<p>
+    <strong>L’ambiente di sviluppo non dovrebbe essere abilitato nelle applicazioni distribuite.</strong>
+    Potrebbe causare la visualizzazione di informazioni sensibili provenienti dalle eccezioni agli utenti finali.
+    Per il debug locale, abilita l’ambiente <strong>Sviluppo</strong> impostando la variabile di ambiente <strong>ASPNETCORE_ENVIRONMENT</strong>
+    su <strong>Development</strong> e riavvia l’applicazione.
+</p>

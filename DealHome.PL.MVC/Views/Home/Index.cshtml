@@ -1,0 +1,50 @@
+﻿@model IEnumerable<DealHome.BLL.Models.UserModel>
+
+@{
+    ViewData["Title"] = "DealHome - Account";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a href="~/User/Register" class="btn btn-primary">Registrati</a>
+    <a href="~/User/Login" class="btn btn-secondary">Accedi</a>
+    <a href="~/Product" class="btn btn-info">Prodotti</a>
+    <a href="~/categories" class="btn btn-outline-primary">Categorie</a>
+    <a href="@Url.Action("AddFunds", "User")" class="btn btn-success">
+        <i class="fas fa-plus"></i> Aggiungi Fondi
+    </a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Saldo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Username</td>
+                    <td>@item.Email</td>
+                    <td>€@item.Bill.ToString("F2")</td>
+                    <td>
+                        <a href="~/users/@item.Id">Dettagli</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">Nessun utente trovato.</td>
+            </tr>
+        }
+    </tbody>
+</table>

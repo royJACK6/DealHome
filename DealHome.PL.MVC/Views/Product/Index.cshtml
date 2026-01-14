@@ -1,0 +1,55 @@
+@model IEnumerable<DealHome.BLL.Models.ProductModel>
+
+@{
+    ViewData["Title"] = "Prodotti";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    @if (User?.IsInRole("Admin") == true)
+    {
+        <a href="~/products/create" class="btn btn-primary">Aggiungi Prodotto</a>
+    }
+    else
+    {
+        <span class="text-muted">Solo l'amministratore può aggiungere prodotti.</span>
+    }
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Prezzo</th>
+            <th>Disponibilità</th>
+            <th>Categoria</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Price.ToString("C")</td>
+                <td>@item.Availability</td>
+                <td>@(ViewBag.CategoryTypeById != null && ViewBag.CategoryTypeById.ContainsKey(item.CategoryId) ? ViewBag.CategoryTypeById[item.CategoryId] : "-")</td>
+                <td>
+                    <a href="~/products/@item.Id">Dettagli</a>
+                    @if (User?.IsInRole("Admin") == true)
+                    {
+                        @: | <a href="products/@item.Id/edit">Modifica</a>
+                        @: | <a href="products/@item.Id/delete">Elimina</a>
+                    }
+                    @if (User?.Identity?.IsAuthenticated == true)
+                    {
+                        @: | <a href="checkout/@item.Id" class="text-success">Compra</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

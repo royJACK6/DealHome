@@ -1,0 +1,39 @@
+@model DealHome.BLL.Models.SaleModel
+
+@{
+    ViewData["Title"] = "Checkout";
+    var product = ViewBag.Product as DealHome.BLL.Models.ProductModel;
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (product != null)
+{
+    <div class="card mb-3" style="max-width: 30rem;">
+        <div class="card-body">
+            <h5 class="card-title">@product.Name</h5>
+            <p class="card-text">@product.Description</p>
+            <p class="card-text"><strong>Prezzo:</strong> @product.Price.ToString("C")</p>
+            <p class="card-text"><strong>Disponibilità:</strong> @product.Availability</p>
+        </div>
+    </div>
+}
+
+<form id="checkoutForm" asp-action="Checkout" method="post">
+    <input type="hidden" asp-for="ProductId" />
+    <input type="hidden" id="productName" value="@product?.Name" />
+    <input type="hidden" id="productPrice" value="@product?.Price.ToString("C")" />
+    <input type="hidden" id="purchaseSuccess" value="@((ViewBag.PurchaseSuccess != null && ViewBag.PurchaseSuccess).ToString())" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <button type="button" class="btn btn-success" onclick="confirmPurchase()">
+        Conferma Acquisto
+    </button>
+    <a asp-controller="Product" asp-action="Index" class="btn btn-secondary">Continua a comprare</a>
+</form>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/checkout.js"></script>
+}

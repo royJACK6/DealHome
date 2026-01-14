@@ -1,0 +1,40 @@
+﻿@model IEnumerable<DealHome.BLL.Models.UserModel>
+
+@{
+    ViewData["Title"] = "Lista Utenti";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Saldo</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Username</td>
+                    <td>@item.Email</td>
+                    <td>€@item.Bill.ToString("F2")</td>
+                    <td>
+                        <a href="~/users/@item.Id">Dettagli</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">Nessun utente trovato.</td>
+            </tr>
+        }
+    </tbody>
+</table>
